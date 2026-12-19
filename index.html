@@ -241,6 +241,7 @@ const COST=[[
 {n:'Carro de aplicativo',ref:'Ida do Sana',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1}
 ],[
 {n:'Carro de aplicativo',ref:'Ida à Rodoviária de Fortaleza (João Thomé)',who:['Lívia'],amts:{Lívia:30},nt:{Lívia:'1 carro'},est:1},
+{n:'Passagem de ônibus',ref:'Ida à Rodoviária de Fortaleza (João Thomé)',who:['Lívia'],opts:{executivo:125.81,convencional:98.31},def:'convencional'},
 {n:'Carro de aplicativo',ref:'Ida à R. Osvaldo Cruz, 1635',who:['Wesley'],amts:{Wesley:50},nt:{Wesley:'1 carro'},est:1}
 ]];
 const ALL=[...new Set([...PEOPLE,...COST.flat().flatMap(c=>c.who)])];
