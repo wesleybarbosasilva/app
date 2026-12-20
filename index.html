@@ -55,6 +55,8 @@ a.lk{text-decoration:none}
 .pr label{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--mu);cursor:pointer}
 .pr input{accent-color:var(--ac);width:18px;height:18px}
 .pr.pg .nm,.pr.pg .vl{color:var(--mu);text-decoration:line-through}
+.hs{margin:8px 0 0}.hs small{color:var(--mu);font-size:12px}
+.hc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.hc span{border:1px solid var(--ln);border-radius:8px;padding:3px 8px;font-size:13px;font-variant-numeric:tabular-nums}
 .mp{width:100%;height:260px;border:0;border-radius:10px;margin:8px 0;background:var(--bg)}
 .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .pt{background:var(--cd);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
@@ -270,36 +272,37 @@ const COST=[[
 {n:'Passagem de ônibus',ref:'Ida à Rodoviária de Fortaleza (João Thomé)',who:['Lívia'],opts:{executivo:125.81,convencional:98.31},def:'convencional'},
 {n:'Carro de aplicativo',ref:'Ida à R. Osvaldo Cruz, 1635',who:['Wesley'],amts:{Wesley:50},nt:{Wesley:'1 carro'},est:1}
 ]];
-const O816={n:'Ida ao Sana - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',map:'https://www.google.com/maps/d/embed?mid=1KVq4h7kbhRzJ3NiJmgy6WFO4b0_B-E0&hl=pt-BR&ehbc=2E312F',stops:[
+const HB={t:['06:52','07:23','07:51','08:19','08:47','09:15','09:43','10:21','10:59','11:37','12:15','12:53','13:21','13:49','14:17','14:44','15:15','15:48','16:26','17:04','17:42','18:22','18:59']},HC={t:['12:26','12:54','13:22','13:50','14:20','14:53','15:31','16:09','16:47','17:27','18:07']};
+const O816={h:HB,n:'Ida ao Sana - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',map:'https://www.google.com/maps/d/embed?mid=1KVq4h7kbhRzJ3NiJmgy6WFO4b0_B-E0&hl=pt-BR&ehbc=2E312F',stops:[
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',t:'11:12'},
 {n:'Parada da Av. Júlio Ventura, 100 - Aldeota',t:'11:24',m:'pe',lb:'A pé',vt:'970 m · 12 min'},
 {n:'Av. Washington Soares, 909',t:'11:42',m:'onibus',lb:'Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',vt:'R$ 5,40'},
 {n:'Centro de Eventos do Ceará',q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341',m:'pe',lb:'A pé',vt:'290 m · 3 min'}
 ]};
-const V816={n:'Ida do Sana - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',map:'https://www.google.com/maps/d/embed?mid=1SbcQ-8C7BJH-mULgdOEIXCIu3KnkJrs&hl=pt-BR&ehbc=2E312F',stops:[
+const V816={h:HC,n:'Ida do Sana - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',map:'https://www.google.com/maps/d/embed?mid=1SbcQ-8C7BJH-mULgdOEIXCIu3KnkJrs&hl=pt-BR&ehbc=2E312F',stops:[
 {n:'Centro de Eventos do Ceará',q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341'},
 {n:'Av. Júlio Ventura, 110',m:'onibus',lb:'Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',vt:'R$ 5,40'},
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'pe',lb:'A pé',vt:'970 m · 12 min'}
 ]};
-const I816={n:'Ida ao Shopping Iguatemi - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',map:'https://www.google.com/maps/d/embed?mid=1o8SGz3yO3QtLHOdXWpqgSi2ydmuwcOw&hl=pt-BR&ehbc=2E312F',stops:[
+const I816={h:HB,n:'Ida ao Shopping Iguatemi - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',map:'https://www.google.com/maps/d/embed?mid=1o8SGz3yO3QtLHOdXWpqgSi2ydmuwcOw&hl=pt-BR&ehbc=2E312F',stops:[
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025'},
 {n:'Parada da Av. Júlio Ventura, 100 - Aldeota',m:'pe',lb:'A pé',vt:'970 m · 12 min'},
 {n:'Av. Washington Soares, 300',m:'onibus',lb:'Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',vt:'R$ 5,40'},
 {n:'Shopping Iguatemi Bosque',q:'Shopping Iguatemi Bosque, Av. Washington Soares, 85 - Edson Queiroz, Fortaleza - CE, 60811-341',m:'pe',lb:'A pé',vt:'200 m · 3 min'}
 ]};
-const J816={n:'Ida do Shopping Iguatemi - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',map:'https://www.google.com/maps/d/embed?mid=1Bdzt3tJyJIaK3gTu2o1PEfxyvT4OR5o&hl=pt-BR&ehbc=2E312F',stops:[
+const J816={h:HC,n:'Ida do Shopping Iguatemi - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',map:'https://www.google.com/maps/d/embed?mid=1Bdzt3tJyJIaK3gTu2o1PEfxyvT4OR5o&hl=pt-BR&ehbc=2E312F',stops:[
 {n:'Shopping Iguatemi Bosque',q:'Shopping Iguatemi Bosque, Av. Washington Soares, 85 - Edson Queiroz, Fortaleza - CE, 60811-341'},
 {n:'Av. Washington Soares, 250',m:'pe',lb:'A pé'},
 {n:'Av. Júlio Ventura, 110',m:'onibus',lb:'Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',vt:'R$ 5,40'},
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'pe',lb:'A pé',vt:'970 m · 12 min'}
 ]};
-const M816={n:'Ida ao Museu da Fundação Edson Queiroz - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',map:'https://www.google.com/maps/d/embed?mid=1uvREmt5WWri9hW7Xte_qoBPNyhfQXp4&hl=pt-BR&ehbc=2E312F',stops:[
+const M816={h:HB,n:'Ida ao Museu da Fundação Edson Queiroz - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',map:'https://www.google.com/maps/d/embed?mid=1uvREmt5WWri9hW7Xte_qoBPNyhfQXp4&hl=pt-BR&ehbc=2E312F',stops:[
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025'},
 {n:'Parada da Av. Júlio Ventura, 100 - Aldeota',m:'pe',lb:'A pé',vt:'970 m · 12 min'},
 {n:'Av. Washington Soares, 1140',m:'onibus',lb:'Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',vt:'R$ 5,40'},
 {n:'Museu da Fundação Edson Queiroz',q:'Museu da Fundação Edson Queiroz, Av. Washington Soares, 1141 - Edson Queiroz, Fortaleza - CE, 60822-142',m:'pe',lb:'A pé',vt:'260 m · 3 min'}
 ]};
-const Q816={n:'Ida do Museu da Fundação Edson Queiroz - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',map:'https://www.google.com/maps/d/embed?mid=1VBDPutP66cElrBKLXxKQDw8C1GwUK0w&hl=pt-BR&ehbc=2E312F',stops:[
+const Q816={h:HC,n:'Ida do Museu da Fundação Edson Queiroz - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',map:'https://www.google.com/maps/d/embed?mid=1VBDPutP66cElrBKLXxKQDw8C1GwUK0w&hl=pt-BR&ehbc=2E312F',stops:[
 {n:'Museu da Fundação Edson Queiroz',q:'Museu da Fundação Edson Queiroz, Av. Washington Soares, 1141 - Edson Queiroz, Fortaleza - CE, 60822-142'},
 {n:'Av. Washington Soares, 1377',m:'pe',lb:'A pé'},
 {n:'Av. Júlio Ventura, 110',m:'onibus',lb:'Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',vt:'R$ 5,40'},
@@ -376,7 +379,7 @@ return`<div class="gp"><div class="gt"><span>${e(i.n)}</span><button class="lk" 
 else if(view==='onibus'){
 const B=BUS[x]||[];head=B.length?B.length+' ônibus':'vazio';
 body=B.length?B.map((i,j)=>{const st=i.stops,k='b'+x+'.'+j;
-return`<div class="gp"><div class="gt"><span>${e(i.n)}</span>${bt(x,i.n)}<a class="lk" href="${e(i.map||gu(ep(st),'onibus'))}" target="_blank" rel="noopener">↗ Google Maps</a><button class="cp" data-sh="${k}" title="Copiar link" aria-label="Copiar link">${IC}</button></div><div class="sub ${shut.has(k)?'':'op'}"><button class="sh" data-s="${k}"><span>${e(st[0].n)} → ${e(st[st.length-1].n)}</span><i>›</i></button><div class="sb">${rt(st)}<iframe class="mp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${e(i.n)}" src="${e(i.map||mu(ep(st),'onibus'))}"></iframe></div></div></div>`}).join(''):'<div class="emp">Nenhum ônibus neste dia.</div>'}
+return`<div class="gp"><div class="gt"><span>${e(i.n)}</span>${bt(x,i.n)}<a class="lk" href="${e(i.map||gu(ep(st),'onibus'))}" target="_blank" rel="noopener">↗ Google Maps</a><button class="cp" data-sh="${k}" title="Copiar link" aria-label="Copiar link">${IC}</button></div><div class="sub ${shut.has(k)?'':'op'}"><button class="sh" data-s="${k}"><span>${e(st[0].n)} → ${e(st[st.length-1].n)}</span><i>›</i></button><div class="sb">${rt(st)}${hr(i)}<iframe class="mp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${e(i.n)}" src="${e(i.map||mu(ep(st),'onibus'))}"></iframe></div></div></div>`}).join(''):'<div class="emp">Nenhum ônibus neste dia.</div>'}
 else if(view==='locais'){
 const L=places(x);head=L.length?L.length+(L.length>1?' locais':' local'):'vazio';
 body=L.length?`<div class="lg">${L.map(o=>tile(o,x)).join('')}</div>`:'<div class="emp">Nenhum local neste dia.</div>'}
@@ -398,6 +401,7 @@ function places(x){const m={};PLAN[x].forEach(i=>(i.stops||[]).forEach(s=>{if(s.
 function tile(o,x){const f=FOTOS[o.n]||WK[o.n];return`<div class="pt">${f?`<img src="${e(f)}" alt="📍" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=nf>📍</div>'">`:'<div class="nf">📍</div>'}<div class="pi"><b>${e(o.n)}</b><small>${e(o.c)} · ${e(o.q)}</small><div class="ac"><button class="lk" data-go="prog" data-day="${x}">↗ Programação</button><a class="lk" href="${e(gu([o]))}" target="_blank" rel="noopener">↗ Google Maps</a></div></div></div>`}
 const rt=st=>st.map((s,n)=>leg(st[n-1],s)+`<div class="it"><div class="row">${s.t?`<span class="t">${e(s.t)}</span>`:''}<span class="n">${e(s.n)}</span></div></div>`).join('');
 const ep=st=>[st[0],st[st.length-1]];
+const hr=i=>i.h?`<div class="hs"><small>Horários</small><div class="hc">${i.h.t.map(t=>`<span>${e(t)}</span>`).join('')}</div></div>`:'';
 function share(b){const k=b.dataset.sh,[x,j]=k.replace('b','').split('.').map(Number),url=k[0]==='b'?BUS[x][j].map||gu(ep(BUS[x][j].stops),'onibus'):gu(PLAN[x][j].stops);
 (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.innerHTML=CK;setTimeout(()=>b.innerHTML=IC,1500)}).catch(()=>prompt('Copie:',url))}
 document.addEventListener('click',ev=>{
