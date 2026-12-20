@@ -19,6 +19,9 @@
 .row .lk{margin-left:10px}
 .cb .lk{font-size:inherit;font-weight:600}
 .lk:hover{text-decoration:underline}
+a.lk{text-decoration:none}
+.cp{margin-left:auto;border:1px solid var(--ln);background:none;color:var(--mu);border-radius:8px;padding:4px 8px;cursor:pointer}
+.cp:hover{border-color:var(--ac);color:var(--ac)}
 .gp{margin-top:10px}
 .gt{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-weight:600;margin-bottom:6px}
 .sub{border:1px solid var(--ln);border-radius:10px;background:var(--bg);overflow:hidden}
@@ -47,8 +50,15 @@
 .pr label{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--mu);cursor:pointer}
 .pr input{accent-color:var(--ac);width:18px;height:18px}
 .pr.pg .nm,.pr.pg .vl{color:var(--mu);text-decoration:line-through}
+.mp{width:100%;height:260px;border:0;border-radius:10px;margin:8px 0;background:var(--bg)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pt{background:var(--cd);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.pt img,.pt .nf{width:100%;height:150px;display:flex;align-items:center;justify-content:center;font-size:36px;background:var(--ln)}
+.pt img{object-fit:cover}
+.pi{padding:10px 12px}
+.pi small{display:block;color:var(--mu);font-size:12px;margin:2px 0 6px}
 </style></head><body>
-<div class="seg" id="vw"><button data-v="prog">Programação</button><button data-v="rota">Itinerário</button><button data-v="custo">Custos</button></div>
+<div class="seg" id="vw"><button data-v="prog">Programação</button><button data-v="rota">Itinerário</button><button data-v="locais">Locais</button><button data-v="custo">Custos</button></div>
 <div id="top"></div>
 <div class="list" id="gr"></div>
 <script>
@@ -57,149 +67,149 @@ const PLAN=[[
 {t:'a definir',n:'Ida à Rodoviária do Antônio Bezerra',
 stops:[
 {n:'R. Osvaldo Cruz, 1635 - Parque Albano',q:'R. Osvaldo Cruz, 1635 - Parque Albano, Caucaia - CE, 61645-020'},
-{n:'Terminal de Integração do Antônio Bezerra',q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292,m:'carro',lb:'Carro de aplicativo',vt:'R$ 18,00 estimado por carro'}
+{n:'Terminal de Integração do Antônio Bezerra',lc:1,q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292,m:'carro',lb:'Carro de aplicativo',vt:'R$ 18,00',es:1}
 ]},
 {t:'a definir',n:'Viagem para Crateús',
 stops:[
-{n:'Terminal de Integração do Antônio Bezerra',q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292},
-{n:'Rodoviária de Crateús',q:'Rodoviária de Crateús, CE',lat:-5.1795,lng:-40.6724,m:'onibus',sp:60,bus:{v:'R$ 98,31 convencional · R$ 125,81 executivo'}}
+{n:'Terminal de Integração do Antônio Bezerra',lc:1,q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292},
+{n:'Rodoviária de Crateús',lc:1,q:'Rodoviária de Crateús, CE',lat:-5.1795,lng:-40.6724,m:'onibus',sp:60,bus:{v:'R$ 98,31 convencional · R$ 125,81 executivo'}}
 ]},
 {t:'a definir',n:'Ida à R. Coronel Jiló, 507, A',
 stops:[
-{n:'Rodoviária de Crateús',q:'Rodoviária de Crateús, CE',lat:-5.1795,lng:-40.6724},
-{n:'R. Cel. Jiló, 507 - Nossa Sra. das Graças',q:'R. Cel. Jiló, 507 - Nossa Sra. das Graças, Crateús - CE, 63700-340',m:'carro',lb:'Carro de aplicativo',vt:'R$ 12,00 estimado por carro'}
+{n:'Rodoviária de Crateús',lc:1,q:'Rodoviária de Crateús, CE',lat:-5.1795,lng:-40.6724},
+{n:'R. Cel. Jiló, 507 - Nossa Sra. das Graças',q:'R. Cel. Jiló, 507 - Nossa Sra. das Graças, Crateús - CE, 63700-340',m:'carro',lb:'Carro de aplicativo',vt:'R$ 12,00',es:1}
 ]},
 {t:'a definir',n:'Ida ao jantar',
 stops:[
 {n:'R. Cel. Jiló, 507 - Nossa Sra. das Graças',q:'R. Cel. Jiló, 507 - Nossa Sra. das Graças, Crateús - CE, 63700-340'},
-{n:'Zepetto\'s Crateús',q:'Zepetto\'s Crateús, Centro, Crateús - CE, 63700-000',m:'pe'}
+{n:'Zepetto\'s Crateús',lc:1,q:'Zepetto\'s Crateús, Centro, Crateús - CE, 63700-000',m:'pe'}
 ]},
 {t:'a definir',n:'Volta do jantar',
 stops:[
-{n:'Zepetto\'s Crateús',q:'Zepetto\'s Crateús, Centro, Crateús - CE, 63700-000'},
+{n:'Zepetto\'s Crateús',lc:1,q:'Zepetto\'s Crateús, Centro, Crateús - CE, 63700-000'},
 {n:'R. Cel. Jiló, 507 - Nossa Sra. das Graças',q:'R. Cel. Jiló, 507 - Nossa Sra. das Graças, Crateús - CE, 63700-340',m:'pe'}
 ]}
 ],[
 {t:'a definir',n:'Ida à formatura',
 stops:[
 {n:'R. Cel. Jiló, 507 - Nossa Sra. das Graças',q:'R. Cel. Jiló, 507 - Nossa Sra. das Graças, Crateús - CE, 63700-340'},
-{n:'Universidade Federal do Ceará - Campus de Crateús',q:'Universidade Federal do Ceará - Campus de Crateús, Av. Prfa. Machadinha Lima, Crateús - CE, 63700-000',m:'carro',lb:'Carro de aplicativo',vt:'R$ 12,00 estimado por carro'}
+{n:'Universidade Federal do Ceará - Campus de Crateús',lc:1,q:'Universidade Federal do Ceará - Campus de Crateús, Av. Prfa. Machadinha Lima, Crateús - CE, 63700-000',m:'carro',lb:'Carro de aplicativo',vt:'R$ 12,00',es:1}
 ]},
 {t:'a definir',n:'Ida ao restaurante',
 stops:[
-{n:'Universidade Federal do Ceará - Campus de Crateús',q:'Universidade Federal do Ceará - Campus de Crateús, Av. Prfa. Machadinha Lima, Crateús - CE, 63700-000'},
-{n:'Churrascaria Galeto Mania Premium',q:'Churrascaria Galeto Mania Premium, Av. Dr. Edilberto Frota, 1452 - Fatima II, Crateús - CE, 63702-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 12,00 estimado por carro'}
+{n:'Universidade Federal do Ceará - Campus de Crateús',lc:1,q:'Universidade Federal do Ceará - Campus de Crateús, Av. Prfa. Machadinha Lima, Crateús - CE, 63700-000'},
+{n:'Churrascaria Galeto Mania Premium',lc:1,q:'Churrascaria Galeto Mania Premium, Av. Dr. Edilberto Frota, 1452 - Fatima II, Crateús - CE, 63702-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 12,00',es:1}
 ]},
 {t:'a definir',n:'Ida à R. Coronel Jiló, 507, A',
 stops:[
-{n:'Churrascaria Galeto Mania Premium',q:'Churrascaria Galeto Mania Premium, Av. Dr. Edilberto Frota, 1452 - Fatima II, Crateús - CE, 63702-025'},
-{n:'R. Cel. Jiló, 507 - Nossa Sra. das Graças',q:'R. Cel. Jiló, 507 - Nossa Sra. das Graças, Crateús - CE, 63700-340',m:'carro',lb:'Carro de aplicativo',vt:'R$ 12,00 estimado por carro'}
+{n:'Churrascaria Galeto Mania Premium',lc:1,q:'Churrascaria Galeto Mania Premium, Av. Dr. Edilberto Frota, 1452 - Fatima II, Crateús - CE, 63702-025'},
+{n:'R. Cel. Jiló, 507 - Nossa Sra. das Graças',q:'R. Cel. Jiló, 507 - Nossa Sra. das Graças, Crateús - CE, 63700-340',m:'carro',lb:'Carro de aplicativo',vt:'R$ 12,00',es:1}
 ]},
 {t:'a definir',n:'Ida à R. Auton Aragão, 606',
 stops:[
-{n:'Churrascaria Galeto Mania Premium',q:'Churrascaria Galeto Mania Premium, Av. Dr. Edilberto Frota, 1452 - Fatima II, Crateús - CE, 63702-025'},
-{n:'R. Auton Aragão, 606 - São Vicente',q:'R. Auton Aragão, 606 - São Vicente, Crateús - CE, 63700-290',m:'carro',lb:'Carro de aplicativo',vt:'R$ 12,00 estimado por carro'}
+{n:'Churrascaria Galeto Mania Premium',lc:1,q:'Churrascaria Galeto Mania Premium, Av. Dr. Edilberto Frota, 1452 - Fatima II, Crateús - CE, 63702-025'},
+{n:'R. Auton Aragão, 606 - São Vicente',q:'R. Auton Aragão, 606 - São Vicente, Crateús - CE, 63700-290',m:'carro',lb:'Carro de aplicativo',vt:'R$ 12,00',es:1}
 ]}
 ],[
 {t:'a definir',n:'Ida à Rodoviária de Crateús',
 stops:[
 {n:'R. Cel. Jiló, 507 - Nossa Sra. das Graças',q:'R. Cel. Jiló, 507 - Nossa Sra. das Graças, Crateús - CE, 63700-340'},
-{n:'Rodoviária de Crateús',q:'Rodoviária de Crateús, CE',lat:-5.1795,lng:-40.6724,m:'carro',lb:'Carro de aplicativo',vt:'R$ 12,00 estimado por carro · R$ 6,00 estimado por moto'}
+{n:'Rodoviária de Crateús',lc:1,q:'Rodoviária de Crateús, CE',lat:-5.1795,lng:-40.6724,m:'carro',lb:'Carro de aplicativo',vt:'R$ 12,00 (carro) · R$ 6,00 (moto)',es:1}
 ]},
 {t:'a definir',n:'Viagem para Fortaleza',
 stops:[
-{n:'Rodoviária de Crateús',q:'Rodoviária de Crateús, CE',lat:-5.1795,lng:-40.6724},
-{n:'Terminal de Integração do Antônio Bezerra',q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292,m:'onibus',sp:60}
+{n:'Rodoviária de Crateús',lc:1,q:'Rodoviária de Crateús, CE',lat:-5.1795,lng:-40.6724},
+{n:'Terminal de Integração do Antônio Bezerra',lc:1,q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292,m:'onibus',sp:60}
 ]},
 {t:'a definir',n:'Ida à R. Osvaldo Cruz, 1635',
 stops:[
-{n:'Terminal de Integração do Antônio Bezerra',q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292},
-{n:'R. Osvaldo Cruz, 1635 - Parque Albano',q:'R. Osvaldo Cruz, 1635 - Parque Albano, Caucaia - CE, 61645-020',m:'carro',lb:'Carro de aplicativo',vt:'R$ 20,00 estimado por carro · R$ 9,00 estimado por moto'}
+{n:'Terminal de Integração do Antônio Bezerra',lc:1,q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292},
+{n:'R. Osvaldo Cruz, 1635 - Parque Albano',q:'R. Osvaldo Cruz, 1635 - Parque Albano, Caucaia - CE, 61645-020',m:'carro',lb:'Carro de aplicativo',vt:'R$ 20,00 (carro) · R$ 9,00 (moto)',es:1}
 ]},
 {t:'a definir',n:'Ida à R. José Vilar, 766, Apto 501',
 stops:[
-{n:'Terminal de Integração do Antônio Bezerra',q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292},
-{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00 estimado por carro'}
+{n:'Terminal de Integração do Antônio Bezerra',lc:1,q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292},
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00',es:1}
 ]},
 {t:'18:00',n:'Ida ao Shopping Iguatemi',
 stops:[
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766 - 501 - Aldeota, Fortaleza - CE, 60125-025'},
-{n:'Shopping Iguatemi Bosque',q:'Shopping Iguatemi Bosque, Av. Washington Soares, 85 - Edson Queiroz, Fortaleza - CE, 60811-341',m:'carro',lb:'Carro de aplicativo',vt:'R$ 27,00 estimado por carro'}
+{n:'Shopping Iguatemi Bosque',lc:1,q:'Shopping Iguatemi Bosque, Av. Washington Soares, 85 - Edson Queiroz, Fortaleza - CE, 60811-341',m:'carro',lb:'Carro de aplicativo',vt:'R$ 27,00',es:1}
 ]},
 {t:'22:00',n:'Ida do Shopping Iguatemi',
 stops:[
-{n:'Shopping Iguatemi Bosque',q:'Shopping Iguatemi Bosque, Av. Washington Soares, 85 - Edson Queiroz, Fortaleza - CE, 60811-341'},
-{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766 - 501 - Aldeota, Fortaleza - CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 27,00 estimado por carro'}
+{n:'Shopping Iguatemi Bosque',lc:1,q:'Shopping Iguatemi Bosque, Av. Washington Soares, 85 - Edson Queiroz, Fortaleza - CE, 60811-341'},
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766 - 501 - Aldeota, Fortaleza - CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 27,00',es:1}
 ]}
 ],[
 {t:'10:00',n:'Ida ao Museu da Fundação Edson Queiroz',
 stops:[
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025'},
-{n:'Museu da Fundação Edson Queiroz',q:'Museu da Fundação Edson Queiroz, Av. Washington Soares, 1141 - Edson Queiroz, Fortaleza - CE, 60822-142',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00 estimado por carro'}
+{n:'Museu da Fundação Edson Queiroz',lc:1,q:'Museu da Fundação Edson Queiroz, Av. Washington Soares, 1141 - Edson Queiroz, Fortaleza - CE, 60822-142',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00',es:1}
 ]},
 {t:'12:00',n:'Ida ao Museu da Imagem e do Som',
 stops:[
-{n:'Museu da Fundação Edson Queiroz',q:'Museu da Fundação Edson Queiroz, Av. Washington Soares, 1141 - Edson Queiroz, Fortaleza - CE, 60822-142'},
-{n:'Museu da Imagem e do Som do Ceará',q:'Museu da Imagem e do Som do Ceará, Av. Barão de Studart, 410 - Meireles, Fortaleza - CE, 60120-000',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00 estimado por carro'}
+{n:'Museu da Fundação Edson Queiroz',lc:1,q:'Museu da Fundação Edson Queiroz, Av. Washington Soares, 1141 - Edson Queiroz, Fortaleza - CE, 60822-142'},
+{n:'Museu da Imagem e do Som do Ceará',lc:1,q:'Museu da Imagem e do Som do Ceará, Av. Barão de Studart, 410 - Meireles, Fortaleza - CE, 60120-000',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00',es:1}
 ]},
 {t:'a definir',n:'Ida do Museu da Imagem e do Som',
 stops:[
-{n:'Museu da Imagem e do Som do Ceará',q:'Museu da Imagem e do Som do Ceará, Av. Barão de Studart, 410 - Meireles, Fortaleza - CE, 60120-000'},
+{n:'Museu da Imagem e do Som do Ceará',lc:1,q:'Museu da Imagem e do Som do Ceará, Av. Barão de Studart, 410 - Meireles, Fortaleza - CE, 60120-000'},
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'pe'}
 ]},
 {t:'16:00',n:'Ida ao passeio de caiaque',
 stops:[
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025'},
-{n:'Ceará SUP Clube',q:'Ceará SUP Clube, Av. Beira Mar - Praia de Iracema, Fortaleza - CE, 60165-121',m:'carro',lb:'Carro de aplicativo',vt:'R$ 16,00 estimado por carro'}
+{n:'Ceará SUP Clube',lc:1,q:'Ceará SUP Clube, Av. Beira Mar - Praia de Iracema, Fortaleza - CE, 60165-121',m:'carro',lb:'Carro de aplicativo',vt:'R$ 16,00',es:1}
 ]},
 {t:'a definir',n:'Ida do passeio de caiaque',
 stops:[
-{n:'Ceará SUP Clube',q:'Ceará SUP Clube, Av. Beira Mar - Praia de Iracema, Fortaleza - CE, 60165-121'},
-{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 16,00 estimado por carro'}
+{n:'Ceará SUP Clube',lc:1,q:'Ceará SUP Clube, Av. Beira Mar - Praia de Iracema, Fortaleza - CE, 60165-121'},
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 16,00',es:1}
 ]}
 ],[
 {t:'12:00',n:'Ida ao Sana',
 stops:[
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025'},
-{n:'Centro de Eventos do Ceará',q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00 estimado por carro'}
+{n:'Centro de Eventos do Ceará',lc:1,q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00',es:1}
 ]},
 {t:'18:00',n:'Ida do Sana',
 stops:[
-{n:'Centro de Eventos do Ceará',q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341'},
-{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00 estimado por carro'}
+{n:'Centro de Eventos do Ceará',lc:1,q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341'},
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00',es:1}
 ]}
 ],[
 {t:'12:00',n:'Ida ao Sana',
 stops:[
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025'},
-{n:'Centro de Eventos do Ceará',q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00 estimado por carro'}
+{n:'Centro de Eventos do Ceará',lc:1,q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00',es:1}
 ]},
 {t:'18:00',n:'Ida do Sana',
 stops:[
-{n:'Centro de Eventos do Ceará',q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341'},
-{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00 estimado por carro'}
+{n:'Centro de Eventos do Ceará',lc:1,q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341'},
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00',es:1}
 ]}
 ],[
 {t:'12:00',n:'Ida ao Sana',
 stops:[
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025'},
-{n:'Centro de Eventos do Ceará',q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00 estimado por carro'}
+{n:'Centro de Eventos do Ceará',lc:1,q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00',es:1}
 ]},
 {t:'18:00',n:'Ida do Sana',
 stops:[
-{n:'Centro de Eventos do Ceará',q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341'},
-{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00 estimado por carro'}
+{n:'Centro de Eventos do Ceará',lc:1,q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341'},
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00',es:1}
 ]}
 ],[
 {t:'11:00',n:'Ida à Rodoviária de Fortaleza (João Thomé)',
 stops:[
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025'},
-{n:'Rodoviária de Fortaleza (Terminal João Thomé)',q:'Terminal Rodoviário Engenheiro João Thomé, Av. Borges de Melo, 1630 - Fátima, Fortaleza - CE, 60415-510',m:'carro',lb:'Carro de aplicativo',vt:'R$ 30,00 estimado por carro'}
+{n:'Rodoviária de Fortaleza (Terminal João Thomé)',lc:1,q:'Terminal Rodoviário Engenheiro João Thomé, Av. Borges de Melo, 1630 - Fátima, Fortaleza - CE, 60415-510',m:'carro',lb:'Carro de aplicativo',vt:'R$ 30,00',es:1}
 ]},
 {t:'11:00',n:'Ida à R. Osvaldo Cruz, 1635',
 stops:[
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025'},
-{n:'R. Osvaldo Cruz, 1635 - Parque Albano',q:'R. Osvaldo Cruz, 1635 - Parque Albano, Caucaia - CE, 61645-020',m:'carro',lb:'Carro de aplicativo',vt:'R$ 50,00 estimado por carro'}
+{n:'R. Osvaldo Cruz, 1635 - Parque Albano',q:'R. Osvaldo Cruz, 1635 - Parque Albano, Caucaia - CE, 61645-020',m:'carro',lb:'Carro de aplicativo',vt:'R$ 50,00',es:1}
 ]}
 ]];
 const COST=[[
@@ -216,7 +226,7 @@ const COST=[[
 {n:'Fotos de formatura',who:['Wesley'],v:180},
 {n:'Vestido',who:['Lívia'],v:250}
 ],[
-{n:'Reserva da casa',who:['Wesley','Lívia'],v:600,split:1},
+{n:'Reserva da casa',who:['Wesley','Lívia'],v:600,split:1,pg:['Wesley']},
 {n:'Carro de aplicativo',ref:'Ida à Rodoviária de Crateús',who:['Chagas'],amts:{Chagas:12},nt:{Chagas:'1 carro'},est:1},
 {n:'Moto',ref:'Ida à Rodoviária de Crateús',who:['Chagas'],amts:{Chagas:6},nt:{Chagas:'1 moto'},est:1},
 {n:'Passagem de ônibus',ref:'Viagem para Fortaleza',who:[...PEOPLE,'Lívia'],opts:{executivo:125.81,convencional:98.31},def:'convencional'},
@@ -229,8 +239,10 @@ const COST=[[
 {n:'Carro de aplicativo',ref:'Ida ao Museu da Fundação Edson Queiroz',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1},
 {n:'Carro de aplicativo',ref:'Ida ao Museu da Imagem e do Som',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1},
 {n:'Carro de aplicativo',ref:'Ida ao passeio de caiaque',who:['Wesley'],amts:{Wesley:16},nt:{Wesley:'1 carro'},est:1},
+{n:'Passeio de caiaque',ref:'Ida ao passeio de caiaque',who:['Wesley','Lívia'],v:25,pg:['Wesley','Lívia']},
 {n:'Carro de aplicativo',ref:'Ida do passeio de caiaque',who:['Wesley'],amts:{Wesley:16},nt:{Wesley:'1 carro'},est:1}
 ],[
+{n:'Ingresso',ref:'Ida ao Sana',who:['Wesley','Lívia'],v:138,nt:{Wesley:'3 dias',Lívia:'3 dias'},pg:['Wesley','Lívia']},
 {n:'Carro de aplicativo',ref:'Ida ao Sana',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1},
 {n:'Carro de aplicativo',ref:'Ida do Sana',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1}
 ],[
@@ -244,10 +256,13 @@ const COST=[[
 {n:'Passagem de ônibus',ref:'Ida à Rodoviária de Fortaleza (João Thomé)',who:['Lívia'],opts:{executivo:125.81,convencional:98.31},def:'convencional'},
 {n:'Carro de aplicativo',ref:'Ida à R. Osvaldo Cruz, 1635',who:['Wesley'],amts:{Wesley:50},nt:{Wesley:'1 carro'},est:1}
 ]];
+const FOTOS={'Terminal de Integração do Antônio Bezerra':'https://upload.wikimedia.org/wikipedia/commons/3/3d/Terminal_Ant%C3%B4nio_Bezerra_04.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original','Rodoviária de Crateús':'https://scontent.ffor9-1.fna.fbcdn.net/v/t39.30808-6/670247848_2845278739140624_7989744411932586616_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=x3tNLky7EBsQ7kNvwFR68DS&_nc_oc=Adqw5yxb65ABBOgYDF2t79Thuh3Vl8JN-iXnB1NAiaEmP5TdcjL0ofLB5zFkXbIco4Y&_nc_zt=23&_nc_ht=scontent.ffor9-1.fna&_nc_gid=oTl9rDdI58kPoctCLqOFYQ&_nc_ss=7b389&oh=00_AQUKSQS1FwoxZnQRnCffg_OmO_jZi6KgJJ7BKuRwnVOX_Q&oe=6B2CF9F5','Zepetto\'s Crateús':'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4auS1oReH5K6kA_zezTVlKCWxI_HmUAqHlAoYHYSJ3ybQ4FtcGaWDpfXK8Dxae7JP957eWSkm3MjwD3TcrnLMPFqFsXCEwYo8jomMvetN-89yCoSfR33zOzWo1ZOH4i3KIk_Q=s1360-w1360-h1020-rw','Universidade Federal do Ceará - Campus de Crateús':'https://site.crateus.ufc.br/wp-content/uploads/2020/05/o-campus.jpg','Churrascaria Galeto Mania Premium':'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4_gDVHGu78rnvR1tK9I4jEGnkTg4_zgD_EBuGF4tJgkZT5I22cWVFc23OOO9kALGDFMIJ0SrTjMhzl576CrT0Dbal8VaAIluBMUxIXXZWymxsgSC7VSECKC96Q1hxyPlJ9QPZN=s1360-w1360-h1020-rw','Shopping Iguatemi Bosque':'https://www.iguatemibosque.com.br/wp-content/uploads/2026/03/Design-sem-nome-16.png','Museu da Fundação Edson Queiroz':'https://unifor.br/documents/20143/0/COMPLEXO_YOLANDA_EDSON-CRC389DITOS-FOTOS-%28ARES_SOARES%29-21+-+Copia.jpg/9f85c740-4ff3-3f13-5c18-b118912a58cc?t=1793799857816','Museu da Imagem e do Som do Ceará':'https://www.ce.gov.br/wp-content/uploads/2025/03/Praca-scaled.jpg','Ceará SUP Clube':'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/59/e3/e5/nossa-recepcao-praia.jpg?w=900&h=-1&s=1','Centro de Eventos do Ceará':'https://www.opiniaoce.com.br/wp-content/uploads/2026/01/CEARA-2-Centro-de-Eventos-do-Ceara-bate-recorde-e-supera-1-milhao-de-visitantes-em-2025.jpeg','Rodoviária de Fortaleza (Terminal João Thomé)':'https://www.opovo.com.br/_midias/jpg/2020/07/10/750x500/1_thais_mesquita_onibus_e_topique_intermunicipais__5_-13009019.jpg'};
 const ALL=[...new Set([...PEOPLE,...COST.flat().flatMap(c=>c.who)])];
 const D=[...Array(8)].map((_,i)=>new Date(2027,0,25+i));
 const M={carro:'🚗',moto:'🏍️',onibus:'🚌',pe:'🚶'},SP={carro:35,moto:35,onibus:20,pe:5};
 const AV='<svg class="av" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2a322e"/><circle cx="12" cy="9.5" r="4" fill="#8e9993"/><path d="M4.5 20c1.2-4 4.2-5.5 7.5-5.5s6.3 1.5 7.5 5.5a12 12 0 0 1-15 0z" fill="#8e9993"/></svg>';
+const ico=d=>`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block">${d}</svg>`;
+const IC=ico('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),CK=ico('<polyline points="20 6 9 17 4 12"/>');
 const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -255,6 +270,9 @@ let view='prog',who=null,S={};const open=new Set([0,1,2,3,4,5,6,7]),shut=new Set
 try{S=JSON.parse(localStorage.getItem('janeiro2027-custos')||'{}')}catch(_){}
 const save=()=>{try{localStorage.setItem('janeiro2027-custos',JSON.stringify(S))}catch(_){}};
 const $=s=>document.querySelector(s);
+const T0=new Date(2027,0,25).getTime(),T1=new Date(2027,1,2).getTime();
+function cd(){const n=Date.now();if(n>=T0)return n<T1?'Viagem em andamento':'Viagem concluída';const t=Math.floor((T0-n)/1000);return`${Math.floor(t/86400)}d ${Math.floor(t%86400/3600)}h ${String(Math.floor(t%3600/60)).padStart(2,'0')}min ${String(t%60).padStart(2,'0')}s`}
+setInterval(()=>{const c=$('#cd');if(c)c.textContent=cd()},1000);
 const mins=m=>m>=60?Math.floor(m/60)+'h'+String(m%60).padStart(2,'0'):m+' min';
 const stops=x=>PLAN[x].flatMap(i=>(i.stops||[]).map(s=>({...s,_p:i.n})));
 function dist(a,b){const R=6371,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lng-a.lng);
@@ -265,15 +283,16 @@ if(b.vt)p.push(e(b.vt));
 if(b.via)p.push(e(b.via));
 if(b.m==='onibus'&&b.bus){if(b.bus.l)p.push(e(b.bus.l));if(b.bus.h)p.push(e(b.bus.h));if(b.bus.v!=null)p.push(typeof b.bus.v==='number'?fmt(b.bus.v):e(b.bus.v))}
 if(a&&a.lat!=null&&b.lat!=null){const r=dist(a,b);p.push(`~${r.km} km`,`~${mins(r.min)}`)}
-return`<div class="leg">${M[b.m]} ${p.join(' · ')}</div>`}
+return`<div class="leg">${M[b.m]} ${p.join(' · ')}${b.es?' <span class="tg">estimado</span>':''}</div>`}
 const kk=(x,c,p)=>`${x}|${c.ref||''}|${c.n}|${p}`;
-function rows(x,j,c){return c.who.filter(p=>!who||p===who).map(p=>{const s=S[kk(x,c,p)]||{},o=c.opts?(s.o||c.def):null;return{p,o,amt:c.amts?c.amts[p]:c.opts?c.opts[o]:c.split?c.v/c.who.length:c.v,ok:!!s.ok,k:kk(x,c,p)}})}
+function rows(x,j,c){return c.who.filter(p=>!who||p===who).map(p=>{const s=S[kk(x,c,p)]||{},o=c.opts?(s.o||c.def):null;return{p,o,amt:c.amts?c.amts[p]:c.opts?c.opts[o]:c.split?c.v/c.who.length:c.v,ok:s.ok!==undefined?s.ok:!!(c.pg&&c.pg.includes(p)),k:kk(x,c,p)}})}
 function tally(list){let t=0,pg=0;list.forEach(r=>{t+=r.amt;if(r.ok)pg+=r.amt});return{t,pg,rs:t-pg}}
 function allRows(x){return COST[x].flatMap((c,j)=>rows(x,j,c))}
 function cr(x,j,c){const r=rows(x,j,c);return r.length?`<div class="cb">${e(c.n)}${c.est?' <span class="tg">estimado</span>':''}${c.split?' <span class="tg">dividido</span>':''}</div>`+r.map(q=>`<div class="pr ${q.ok?'pg':''}">${AV}<span class="nm">${e(q.p)}${c.nt&&c.nt[q.p]?` <small>${e(c.nt[q.p])}</small>`:''}</span>${c.opts?`<select data-k="${e(q.k)}">${Object.keys(c.opts).map(o=>`<option value="${o}" ${o===q.o?'selected':''}>${cap(o)} · ${fmt(c.opts[o])}</option>`).join('')}</select>`:''}<span class="vl">${fmt(q.amt)}</span><label><input type="checkbox" data-c="${e(q.k)}" ${q.ok?'checked':''}>Pago</label></div>`).join(''):''}
 function render(){
 $('#vw').querySelectorAll('button').forEach(b=>b.className=b.dataset.v===view?'on':'');
 let top='';
+if(view==='prog')top=`<div class="sm"><div class="rs"><small>Início da viagem em 25/01/2027</small><b id="cd">${cd()}</b></div></div>`;
 if(view==='custo'){
 const T=tally(D.flatMap((_,x)=>allRows(x)));
 top=`<div class="chs">${ALL.map(p=>`<button class="ch ${who===p?'on':''}" data-w="${e(p)}">${AV}${e(p)}</button>`).join('')}</div><div class="sm"><div class="rs"><small>A pagar</small><b>${fmt(T.rs)}</b></div><div><small>Pago</small><b>${fmt(T.pg)}</b></div><div><small>Total</small><b>${fmt(T.t)}</b></div></div>`}
@@ -287,7 +306,10 @@ else if(view==='rota'){
 const its=PLAN[x].map((i,j)=>({i,j})).filter(o=>o.i.stops);
 head=its.length?its.length+(its.length>1?' trajetos':' trajeto'):'vazio';
 body=its.length?its.map(({i,j})=>{const st=i.stops,k=x+'.'+j;
-return`<div class="gp"><div class="gt"><span>${e(i.n)}</span><button class="lk" data-go="prog" data-day="${x}">↗ Programação</button>${COST[x].some(c=>c.ref===i.n)?`<button class="lk" data-go="custo" data-day="${x}">↗ Custos</button>`:''}</div><div class="sub ${shut.has(k)?'':'op'}"><button class="sh" data-s="${k}"><span>${e(st[0].n)} → ${e(st[st.length-1].n)}</span><i>›</i></button><div class="sb">${st.map((s,n)=>leg(st[n-1],s)+`<div class="it"><div class="row">${s.t?`<span class="t">${e(s.t)}</span>`:''}<span class="n">${e(s.n)}</span></div></div>`).join('')}<div class="ac">${gm(st)}<button class="go" data-sh="${k}">Compartilhar</button></div></div></div></div>`}).join(''):'<div class="emp">Nada planejado ainda.</div>'}
+return`<div class="gp"><div class="gt"><span>${e(i.n)}</span><button class="lk" data-go="prog" data-day="${x}">↗ Programação</button>${COST[x].some(c=>c.ref===i.n)?`<button class="lk" data-go="custo" data-day="${x}">↗ Custos</button>`:''}<a class="lk" href="${e(gu(st))}" target="_blank" rel="noopener">↗ Google Maps</a><button class="cp" data-sh="${k}" title="Copiar link" aria-label="Copiar link">${IC}</button></div><div class="sub ${shut.has(k)?'':'op'}"><button class="sh" data-s="${k}"><span>${e(st[0].n)} → ${e(st[st.length-1].n)}</span><i>›</i></button><div class="sb">${st.map((s,n)=>leg(st[n-1],s)+`<div class="it"><div class="row">${s.t?`<span class="t">${e(s.t)}</span>`:''}<span class="n">${e(s.n)}</span></div></div>`).join('')}<iframe class="mp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${e(i.n)}" src="${e(mu(st))}"></iframe></div></div></div>`}).join(''):'<div class="emp">Nada planejado ainda.</div>'}
+else if(view==='locais'){
+const L=places(x);head=L.length?L.length+(L.length>1?' locais':' local'):'vazio';
+body=L.length?`<div class="lg">${L.map(o=>tile(o,x)).join('')}</div>`:'<div class="emp">Nenhum local neste dia.</div>'}
 else{
 const R=allRows(x);head=R.length?`<em>${fmt(tally(R).rs)}</em>`:'sem custos';
 body=R.length?[...PLAN[x].map(i=>i.n),null].map(n=>{const l=COST[x].map((c,j)=>({c,j})).filter(o=>(o.c.ref||null)===n),h=l.map(o=>cr(x,o.j,o.c)).join('');if(!h)return'';
@@ -297,10 +319,15 @@ return`<article class="card ${open.has(x)?'op':''}" id="d${x}"><button class="hd
 const pl=p=>p.q||p.lat+','+p.lng,enc=encodeURIComponent;
 function gu(st){const a=st[0],z=st[st.length-1],m={onibus:'transit',pe:'walking',carro:'driving',moto:'driving'}[z.m]||'driving';
 return'https://www.google.com/maps/'+(st.length>1?`dir/?api=1&origin=${enc(pl(a))}&destination=${enc(pl(z))}&travelmode=${m}${st.length>2?'&waypoints='+enc(st.slice(1,-1).map(pl).join('|')):''}`:`search/?api=1&query=${enc(pl(a))}`)}
-function gm(st){return st.length?`<a class="go" href="${gu(st)}" target="_blank" rel="noopener">Abrir no Google Maps</a>`:''}
-function share(b){const[x,j]=b.dataset.sh.split('.').map(Number),i=PLAN[x][j],st=i.stops,url=gu(st),text=`${i.n} · ${D[x].toLocaleDateString('pt-BR')}: ${st.map(s=>s.n).join(' → ')}`;
-if(navigator.share){navigator.share({title:i.n,text,url}).catch(()=>{});return}
-(navigator.clipboard?navigator.clipboard.writeText(text+'\n'+url):Promise.reject()).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Compartilhar',1500)}).catch(()=>prompt('Copie:',text+'\n'+url))}
+function mu(st){const m={onibus:'r',pe:'w'}[st[st.length-1].m]||'d';return'https://maps.google.com/maps?output=embed&dirflg='+m+'&saddr='+enc(pl(st[0]))+'&daddr='+st.slice(1).map(a=>enc(pl(a))).join('+to:')}
+const WK={};
+const nz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function same(t,n){const a=nz(t),b=nz(n);if(a.includes(b)||b.includes(a))return true;const w=b.split(/[^a-z0-9]+/).filter(x=>x.length>3);return w.length>0&&w.filter(x=>a.includes(x)).length/w.length>=.67}
+function wk(n){if(n in WK)return;WK[n]=null;try{fetch('https://pt.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=600&gsrsearch='+enc(n)).then(r=>r.json()).then(d=>{const p=Object.values((d.query||{}).pages||{})[0];if(p&&p.thumbnail&&same(p.title,n)){WK[n]=p.thumbnail.source;if(view==='locais')render()}}).catch(()=>{})}catch(_){}}
+function places(x){const m={};PLAN[x].forEach(i=>(i.stops||[]).forEach(s=>{if(s.lc&&!m[s.n])m[s.n]={n:s.n,q:s.q,c:/Crateús/.test(s.q)?'Crateús':'Fortaleza'}}));const L=Object.values(m);L.forEach(o=>{if(!FOTOS[o.n])wk(o.n)});return L}
+function tile(o,x){const f=FOTOS[o.n]||WK[o.n];return`<div class="pt">${f?`<img src="${e(f)}" alt="📍" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=nf>📍</div>'">`:'<div class="nf">📍</div>'}<div class="pi"><b>${e(o.n)}</b><small>${e(o.c)} · ${e(o.q)}</small><div class="ac"><button class="lk" data-go="prog" data-day="${x}">↗ Programação</button><a class="lk" href="${e(gu([o]))}" target="_blank" rel="noopener">↗ Google Maps</a></div></div></div>`}
+function share(b){const[x,j]=b.dataset.sh.split('.').map(Number),url=gu(PLAN[x][j].stops);
+(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.innerHTML=CK;setTimeout(()=>b.innerHTML=IC,1500)}).catch(()=>prompt('Copie:',url))}
 document.addEventListener('click',ev=>{
 const t=ev.target.closest('[data-v],[data-x],[data-w],[data-go],[data-s],[data-sh]');if(!t)return;
 if(t.dataset.go){const x=+t.dataset.day;view=t.dataset.go;open.add(x);render();$('#d'+x).scrollIntoView({behavior:'smooth',block:'start'})}
