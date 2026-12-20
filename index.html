@@ -45,7 +45,11 @@ a.lk{text-decoration:none}
 .tg{font-size:11px;font-weight:400;padding:1px 7px;border-radius:99px;background:var(--ac2);color:var(--ac);margin-left:4px}
 .cb{margin:10px 0 4px;font-weight:600;font-size:14px;color:var(--mu)}
 .pr{display:flex;align-items:center;gap:10px;padding:6px 0;flex-wrap:wrap}.pr .nm{flex:1;min-width:110px}
-.pr select{background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:5px 8px;font:inherit;font-size:13px}
+.pr select,.cb select{background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:5px 8px;font:inherit;font-size:13px}
+.cb select{font-weight:400}
+.cb.tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cb input{width:92px;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:4px 6px;font:inherit;font-size:13px;font-weight:400}
+.cb .cp{margin-left:0}
 .pr .nm small{color:var(--mu);font-size:12px;margin-left:4px}
 .pr .vl{min-width:84px;text-align:right;font-variant-numeric:tabular-nums}
 .pr label{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--mu);cursor:pointer}
@@ -59,10 +63,11 @@ a.lk{text-decoration:none}
 .pi{padding:10px 12px}
 .pi small{display:block;color:var(--mu);font-size:12px;margin:2px 0 6px}
 .sm .go{margin:0 0 0 auto;align-self:center}.sm .emp{flex:1 1 100%;padding:0}
-@media(max-width:560px){.seg{width:100%}.seg button{flex:1 1 auto;padding:9px 6px;font-size:14px}.row{flex-wrap:wrap;row-gap:2px}.row .n{flex:1 1 calc(100% - 80px);min-width:0}.row .n+.lk{margin-left:80px}.pr .nm{flex:1 1 0;min-width:0}.pr .vl{min-width:0}.pr .nm small{display:block;margin:0}.pr select{order:2;flex:1 1 100%}}
-@media(pointer:coarse){.lk{padding:6px 2px}.cp{padding:8px 10px}.pr input{width:22px;height:22px}.pr select{font-size:16px}}
+@media(max-width:560px){.seg{width:100%;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{flex:1 1 auto;padding:9px 4px;font-size:13px}.row{flex-wrap:wrap;row-gap:2px}.row .n{flex:1 1 calc(100% - 80px);min-width:0}.row .n+.lk{margin-left:80px}.pr .nm{flex:1 1 0;min-width:0}.pr .vl{min-width:0}.pr .nm small{display:block;margin:0}.pr select{order:2;flex:1 1 100%}}
+@media(max-width:340px){.seg button{padding:9px 2px;font-size:12px}}
+@media(pointer:coarse){.lk{padding:6px 2px}.cp{padding:8px 10px}.pr input{width:22px;height:22px}.pr select,.cb select,.cb input{font-size:16px}}
 </style></head><body>
-<div class="seg" id="vw"><button data-v="prog">Programação</button><button data-v="rota">Itinerário</button><button data-v="locais">Locais</button><button data-v="custo">Custos</button></div>
+<div class="seg" id="vw"><button data-v="prog">Programação</button><button data-v="rota">Itinerário</button><button data-v="locais">Locais</button><button data-v="onibus">Ônibus</button><button data-v="custo">Custos</button></div>
 <div id="top"></div>
 <div class="list" id="gr"></div>
 <script>
@@ -71,11 +76,11 @@ const PLAN=[[
 {t:'a definir',n:'Ida à Rodoviária do Antônio Bezerra',
 stops:[
 {n:'R. Osvaldo Cruz, 1635 - Parque Albano',q:'R. Osvaldo Cruz, 1635 - Parque Albano, Caucaia - CE, 61645-020'},
-{n:'Terminal de Integração do Antônio Bezerra',lc:1,q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292,m:'carro',lb:'Carro de aplicativo',vt:'R$ 18,00',es:1}
+{n:'Terminal Rodoviário Antonio Bezerra',lc:1,q:'Terminal Rodoviário Antonio Bezerra - R. Hipólito Pamplona, 45 - Antônio Bezerra, Fortaleza - CE, 60352-390',lat:-3.730224,lng:-38.577292,m:'carro',lb:'Carro de aplicativo',vt:'R$ 18,00',es:1}
 ]},
 {t:'a definir',n:'Viagem para Crateús',
 stops:[
-{n:'Terminal de Integração do Antônio Bezerra',lc:1,q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292},
+{n:'Terminal Rodoviário Antonio Bezerra',lc:1,q:'Terminal Rodoviário Antonio Bezerra - R. Hipólito Pamplona, 45 - Antônio Bezerra, Fortaleza - CE, 60352-390',lat:-3.730224,lng:-38.577292},
 {n:'Rodoviária de Crateús',lc:1,q:'Rodoviária de Crateús, CE',lat:-5.1795,lng:-40.6724,m:'onibus',sp:60,bus:{v:'R$ 98,31 convencional · R$ 125,81 executivo'}}
 ]},
 {t:'a definir',n:'Ida à R. Coronel Jiló, 507, A',
@@ -123,16 +128,16 @@ stops:[
 {t:'a definir',n:'Viagem para Fortaleza',
 stops:[
 {n:'Rodoviária de Crateús',lc:1,q:'Rodoviária de Crateús, CE',lat:-5.1795,lng:-40.6724},
-{n:'Terminal de Integração do Antônio Bezerra',lc:1,q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292,m:'onibus',sp:60}
+{n:'Terminal Rodoviário Antonio Bezerra',lc:1,q:'Terminal Rodoviário Antonio Bezerra - R. Hipólito Pamplona, 45 - Antônio Bezerra, Fortaleza - CE, 60352-390',lat:-3.730224,lng:-38.577292,m:'onibus',sp:60}
 ]},
 {t:'a definir',n:'Ida à R. Osvaldo Cruz, 1635',
 stops:[
-{n:'Terminal de Integração do Antônio Bezerra',lc:1,q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292},
+{n:'Terminal Rodoviário Antonio Bezerra',lc:1,q:'Terminal Rodoviário Antonio Bezerra - R. Hipólito Pamplona, 45 - Antônio Bezerra, Fortaleza - CE, 60352-390',lat:-3.730224,lng:-38.577292},
 {n:'R. Osvaldo Cruz, 1635 - Parque Albano',q:'R. Osvaldo Cruz, 1635 - Parque Albano, Caucaia - CE, 61645-020',m:'carro',lb:'Carro de aplicativo',vt:'R$ 20,00 (carro) · R$ 9,00 (moto)',es:1}
 ]},
 {t:'a definir',n:'Ida à R. José Vilar, 766, Apto 501',
 stops:[
-{n:'Terminal de Integração do Antônio Bezerra',lc:1,q:'Terminal de Integração do Antônio Bezerra, Fortaleza, CE',lat:-3.730224,lng:-38.577292},
+{n:'Terminal Rodoviário Antonio Bezerra',lc:1,q:'Terminal Rodoviário Antonio Bezerra - R. Hipólito Pamplona, 45 - Antônio Bezerra, Fortaleza - CE, 60352-390',lat:-3.730224,lng:-38.577292},
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00',es:1}
 ]},
 {t:'18:00',n:'Ida ao Shopping Iguatemi',
@@ -151,10 +156,15 @@ stops:[
 {n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025'},
 {n:'Museu da Fundação Edson Queiroz',lc:1,q:'Museu da Fundação Edson Queiroz, Av. Washington Soares, 1141 - Edson Queiroz, Fortaleza - CE, 60822-142',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00',es:1}
 ]},
-{t:'12:00',n:'Ida ao Museu da Imagem e do Som',
+{t:'a definir',n:'Ida do Museu da Fundação Edson Queiroz',
 stops:[
 {n:'Museu da Fundação Edson Queiroz',lc:1,q:'Museu da Fundação Edson Queiroz, Av. Washington Soares, 1141 - Edson Queiroz, Fortaleza - CE, 60822-142'},
-{n:'Museu da Imagem e do Som do Ceará',lc:1,q:'Museu da Imagem e do Som do Ceará, Av. Barão de Studart, 410 - Meireles, Fortaleza - CE, 60120-000',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00',es:1}
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'carro',lb:'Carro de aplicativo',vt:'R$ 35,00',es:1}
+]},
+{t:'12:00',n:'Ida ao Museu da Imagem e do Som',
+stops:[
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025'},
+{n:'Museu da Imagem e do Som do Ceará',lc:1,q:'Museu da Imagem e do Som do Ceará, Av. Barão de Studart, 410 - Meireles, Fortaleza - CE, 60120-000',m:'pe'}
 ]},
 {t:'a definir',n:'Ida do Museu da Imagem e do Som',
 stops:[
@@ -237,40 +247,77 @@ const COST=[[
 {n:'Carro de aplicativo',ref:'Ida à R. Osvaldo Cruz, 1635',who:['Wesley'],amts:{Wesley:20},nt:{Wesley:'1 carro'},est:1},
 {n:'Moto',ref:'Ida à R. Osvaldo Cruz, 1635',who:['Wesley'],amts:{Wesley:9},nt:{Wesley:'1 moto'},est:1},
 {n:'Carro de aplicativo',ref:'Ida à R. José Vilar, 766, Apto 501',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1},
-{n:'Carro de aplicativo',ref:'Ida ao Shopping Iguatemi',who:['Wesley'],amts:{Wesley:27},nt:{Wesley:'1 carro'},est:1},
-{n:'Carro de aplicativo',ref:'Ida do Shopping Iguatemi',who:['Wesley'],amts:{Wesley:27},nt:{Wesley:'1 carro'},est:1}
+{n:'Transporte',ref:'Ida ao Shopping Iguatemi',who:['Wesley','Lívia'],tr:{bus:5.4,car:27}},
+{n:'Transporte',ref:'Ida do Shopping Iguatemi',who:['Wesley','Lívia'],tr:{bus:5.4,car:27}}
 ],[
-{n:'Carro de aplicativo',ref:'Ida ao Museu da Fundação Edson Queiroz',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1},
-{n:'Carro de aplicativo',ref:'Ida ao Museu da Imagem e do Som',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1},
+{n:'Transporte',ref:'Ida ao Museu da Fundação Edson Queiroz',who:['Wesley','Lívia'],tr:{bus:5.4,car:35}},
+{n:'Transporte',ref:'Ida do Museu da Fundação Edson Queiroz',who:['Wesley','Lívia'],tr:{bus:5.4,car:35}},
 {n:'Carro de aplicativo',ref:'Ida ao passeio de caiaque',who:['Wesley'],amts:{Wesley:16},nt:{Wesley:'1 carro'},est:1},
 {n:'Passeio de caiaque',ref:'Ida ao passeio de caiaque',who:['Wesley','Lívia'],v:25,pg:['Wesley','Lívia']},
 {n:'Carro de aplicativo',ref:'Ida do passeio de caiaque',who:['Wesley'],amts:{Wesley:16},nt:{Wesley:'1 carro'},est:1}
 ],[
 {n:'Ingresso',ref:'Ida ao Sana',who:['Wesley','Lívia'],v:138,nt:{Wesley:'3 dias',Lívia:'3 dias'},pg:['Wesley','Lívia']},
-{n:'Carro de aplicativo',ref:'Ida ao Sana',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1},
-{n:'Carro de aplicativo',ref:'Ida do Sana',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1}
+{n:'Transporte',ref:'Ida ao Sana',who:['Wesley','Lívia'],tr:{bus:5.4,car:35}},
+{n:'Transporte',ref:'Ida do Sana',who:['Wesley','Lívia'],tr:{bus:5.4,car:35}}
 ],[
-{n:'Carro de aplicativo',ref:'Ida ao Sana',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1},
-{n:'Carro de aplicativo',ref:'Ida do Sana',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1}
+{n:'Transporte',ref:'Ida ao Sana',who:['Wesley','Lívia'],tr:{bus:5.4,car:35}},
+{n:'Transporte',ref:'Ida do Sana',who:['Wesley','Lívia'],tr:{bus:5.4,car:35}}
 ],[
-{n:'Carro de aplicativo',ref:'Ida ao Sana',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1},
-{n:'Carro de aplicativo',ref:'Ida do Sana',who:['Wesley'],amts:{Wesley:35},nt:{Wesley:'1 carro'},est:1}
+{n:'Transporte',ref:'Ida ao Sana',who:['Wesley','Lívia'],tr:{bus:5.4,car:35}},
+{n:'Transporte',ref:'Ida do Sana',who:['Wesley','Lívia'],tr:{bus:5.4,car:35}}
 ],[
 {n:'Carro de aplicativo',ref:'Ida à Rodoviária de Fortaleza (João Thomé)',who:['Lívia'],amts:{Lívia:30},nt:{Lívia:'1 carro'},est:1},
 {n:'Passagem de ônibus',ref:'Ida à Rodoviária de Fortaleza (João Thomé)',who:['Lívia'],opts:{executivo:125.81,convencional:98.31},def:'convencional'},
 {n:'Carro de aplicativo',ref:'Ida à R. Osvaldo Cruz, 1635',who:['Wesley'],amts:{Wesley:50},nt:{Wesley:'1 carro'},est:1}
 ]];
-const FOTOS={'Terminal de Integração do Antônio Bezerra':'https://upload.wikimedia.org/wikipedia/commons/3/3d/Terminal_Ant%C3%B4nio_Bezerra_04.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original','Rodoviária de Crateús':'https://scontent.ffor9-1.fna.fbcdn.net/v/t39.30808-6/670247848_2845278739140624_7989744411932586616_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=x3tNLky7EBsQ7kNvwFR68DS&_nc_oc=Adqw5yxb65ABBOgYDF2t79Thuh3Vl8JN-iXnB1NAiaEmP5TdcjL0ofLB5zFkXbIco4Y&_nc_zt=23&_nc_ht=scontent.ffor9-1.fna&_nc_gid=oTl9rDdI58kPoctCLqOFYQ&_nc_ss=7b389&oh=00_AQUKSQS1FwoxZnQRnCffg_OmO_jZi6KgJJ7BKuRwnVOX_Q&oe=6B2CF9F5','Zepetto\'s Crateús':'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4auS1oReH5K6kA_zezTVlKCWxI_HmUAqHlAoYHYSJ3ybQ4FtcGaWDpfXK8Dxae7JP957eWSkm3MjwD3TcrnLMPFqFsXCEwYo8jomMvetN-89yCoSfR33zOzWo1ZOH4i3KIk_Q=s1360-w1360-h1020-rw','Universidade Federal do Ceará - Campus de Crateús':'https://site.crateus.ufc.br/wp-content/uploads/2020/05/o-campus.jpg','Churrascaria Galeto Mania Premium':'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4_gDVHGu78rnvR1tK9I4jEGnkTg4_zgD_EBuGF4tJgkZT5I22cWVFc23OOO9kALGDFMIJ0SrTjMhzl576CrT0Dbal8VaAIluBMUxIXXZWymxsgSC7VSECKC96Q1hxyPlJ9QPZN=s1360-w1360-h1020-rw','Shopping Iguatemi Bosque':'https://www.iguatemibosque.com.br/wp-content/uploads/2026/03/Design-sem-nome-16.png','Museu da Fundação Edson Queiroz':'https://unifor.br/documents/20143/0/COMPLEXO_YOLANDA_EDSON-CRC389DITOS-FOTOS-%28ARES_SOARES%29-21+-+Copia.jpg/9f85c740-4ff3-3f13-5c18-b118912a58cc?t=1793799857816','Museu da Imagem e do Som do Ceará':'https://www.ce.gov.br/wp-content/uploads/2025/03/Praca-scaled.jpg','Ceará SUP Clube':'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/59/e3/e5/nossa-recepcao-praia.jpg?w=900&h=-1&s=1','Centro de Eventos do Ceará':'https://www.opiniaoce.com.br/wp-content/uploads/2026/01/CEARA-2-Centro-de-Eventos-do-Ceara-bate-recorde-e-supera-1-milhao-de-visitantes-em-2025.jpeg','Rodoviária de Fortaleza (Terminal João Thomé)':'https://www.opovo.com.br/_midias/jpg/2020/07/10/750x500/1_thais_mesquita_onibus_e_topique_intermunicipais__5_-13009019.jpg'};
+const O816={n:'Ida ao Sana - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',map:'https://www.google.com/maps/d/embed?mid=1KVq4h7kbhRzJ3NiJmgy6WFO4b0_B-E0&hl=pt-BR&ehbc=2E312F',stops:[
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',t:'11:12'},
+{n:'Parada da Av. Júlio Ventura, 100 - Aldeota',t:'11:24',m:'pe',lb:'A pé',vt:'970 m · 12 min'},
+{n:'Av. Washington Soares, 909',t:'11:42',m:'onibus',lb:'Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',vt:'R$ 5,40'},
+{n:'Centro de Eventos do Ceará',q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341',m:'pe',lb:'A pé',vt:'290 m · 3 min'}
+]};
+const V816={n:'Ida do Sana - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',map:'https://www.google.com/maps/d/embed?mid=1SbcQ-8C7BJH-mULgdOEIXCIu3KnkJrs&hl=pt-BR&ehbc=2E312F',stops:[
+{n:'Centro de Eventos do Ceará',q:'Centro de Eventos do Ceará, Av. Washington Soares, 999 - Edson Queiroz, Fortaleza - CE, 60811-341'},
+{n:'Av. Júlio Ventura, 110',m:'onibus',lb:'Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',vt:'R$ 5,40'},
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'pe',lb:'A pé',vt:'970 m · 12 min'}
+]};
+const I816={n:'Ida ao Shopping Iguatemi - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',map:'https://www.google.com/maps/d/embed?mid=1o8SGz3yO3QtLHOdXWpqgSi2ydmuwcOw&hl=pt-BR&ehbc=2E312F',stops:[
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025'},
+{n:'Parada da Av. Júlio Ventura, 100 - Aldeota',m:'pe',lb:'A pé',vt:'970 m · 12 min'},
+{n:'Av. Washington Soares, 300',m:'onibus',lb:'Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',vt:'R$ 5,40'},
+{n:'Shopping Iguatemi Bosque',q:'Shopping Iguatemi Bosque, Av. Washington Soares, 85 - Edson Queiroz, Fortaleza - CE, 60811-341',m:'pe',lb:'A pé',vt:'200 m · 3 min'}
+]};
+const J816={n:'Ida do Shopping Iguatemi - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',map:'https://www.google.com/maps/d/embed?mid=1Bdzt3tJyJIaK3gTu2o1PEfxyvT4OR5o&hl=pt-BR&ehbc=2E312F',stops:[
+{n:'Shopping Iguatemi Bosque',q:'Shopping Iguatemi Bosque, Av. Washington Soares, 85 - Edson Queiroz, Fortaleza - CE, 60811-341'},
+{n:'Av. Washington Soares, 250',m:'pe',lb:'A pé'},
+{n:'Av. Júlio Ventura, 110',m:'onibus',lb:'Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',vt:'R$ 5,40'},
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'pe',lb:'A pé',vt:'970 m · 12 min'}
+]};
+const M816={n:'Ida ao Museu da Fundação Edson Queiroz - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',map:'https://www.google.com/maps/d/embed?mid=1uvREmt5WWri9hW7Xte_qoBPNyhfQXp4&hl=pt-BR&ehbc=2E312F',stops:[
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025'},
+{n:'Parada da Av. Júlio Ventura, 100 - Aldeota',m:'pe',lb:'A pé',vt:'970 m · 12 min'},
+{n:'Av. Washington Soares, 1140',m:'onibus',lb:'Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Bairro',vt:'R$ 5,40'},
+{n:'Museu da Fundação Edson Queiroz',q:'Museu da Fundação Edson Queiroz, Av. Washington Soares, 1141 - Edson Queiroz, Fortaleza - CE, 60822-142',m:'pe',lb:'A pé',vt:'260 m · 3 min'}
+]};
+const Q816={n:'Ida do Museu da Fundação Edson Queiroz - Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',map:'https://www.google.com/maps/d/embed?mid=1VBDPutP66cElrBKLXxKQDw8C1GwUK0w&hl=pt-BR&ehbc=2E312F',stops:[
+{n:'Museu da Fundação Edson Queiroz',q:'Museu da Fundação Edson Queiroz, Av. Washington Soares, 1141 - Edson Queiroz, Fortaleza - CE, 60822-142'},
+{n:'Av. Washington Soares, 1377',m:'pe',lb:'A pé'},
+{n:'Av. Júlio Ventura, 110',m:'onibus',lb:'Ônibus 816 Edson Queiroz / Centro / TSF - Sentido Centro',vt:'R$ 5,40'},
+{n:'Rua José Vilar, 766, Apto 501, Aldeota',q:'Rua José Vilar, 766, Aldeota, Fortaleza, CE, 60125-025',m:'pe',lb:'A pé',vt:'970 m · 12 min'}
+]};
+const BUS=[[],[],[I816,J816],[M816,Q816],[O816,V816],[O816,V816],[O816,V816],[]];
+const FOTOS={'Terminal Rodoviário Antonio Bezerra':'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6rwNjs94v1Kvl0Gy7la2shPn9x1aZIs6-f57grTxX7APT_PK46MqqcsOxGOiLGvOEio5QZHntyUqmlqPFwmFF5BvlnX8OeX4Km73Lw1dvdwH0mV9n1EV7Pfl-Ji-8yzhkRSn3E=s1360-w1360-h1020-rw','Rodoviária de Crateús':'https://scontent.ffor9-1.fna.fbcdn.net/v/t39.30808-6/670247848_2845278739140624_7989744411932586616_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=x3tNLky7EBsQ7kNvwFR68DS&_nc_oc=Adqw5yxb65ABBOgYDF2t79Thuh3Vl8JN-iXnB1NAiaEmP5TdcjL0ofLB5zFkXbIco4Y&_nc_zt=23&_nc_ht=scontent.ffor9-1.fna&_nc_gid=oTl9rDdI58kPoctCLqOFYQ&_nc_ss=7b389&oh=00_AQUKSQS1FwoxZnQRnCffg_OmO_jZi6KgJJ7BKuRwnVOX_Q&oe=6B2CF9F5','Zepetto\'s Crateús':'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4auS1oReH5K6kA_zezTVlKCWxI_HmUAqHlAoYHYSJ3ybQ4FtcGaWDpfXK8Dxae7JP957eWSkm3MjwD3TcrnLMPFqFsXCEwYo8jomMvetN-89yCoSfR33zOzWo1ZOH4i3KIk_Q=s1360-w1360-h1020-rw','Universidade Federal do Ceará - Campus de Crateús':'https://site.crateus.ufc.br/wp-content/uploads/2020/05/o-campus.jpg','Churrascaria Galeto Mania Premium':'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4_gDVHGu78rnvR1tK9I4jEGnkTg4_zgD_EBuGF4tJgkZT5I22cWVFc23OOO9kALGDFMIJ0SrTjMhzl576CrT0Dbal8VaAIluBMUxIXXZWymxsgSC7VSECKC96Q1hxyPlJ9QPZN=s1360-w1360-h1020-rw','Shopping Iguatemi Bosque':'https://www.iguatemibosque.com.br/wp-content/uploads/2026/03/Design-sem-nome-16.png','Museu da Fundação Edson Queiroz':'https://unifor.br/documents/20143/0/COMPLEXO_YOLANDA_EDSON-CRC389DITOS-FOTOS-%28ARES_SOARES%29-21+-+Copia.jpg/9f85c740-4ff3-3f13-5c18-b118912a58cc?t=1793799857816','Museu da Imagem e do Som do Ceará':'https://www.ce.gov.br/wp-content/uploads/2025/03/Praca-scaled.jpg','Ceará SUP Clube':'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/13/59/e3/e5/nossa-recepcao-praia.jpg?w=900&h=-1&s=1','Centro de Eventos do Ceará':'https://www.opiniaoce.com.br/wp-content/uploads/2026/01/CEARA-2-Centro-de-Eventos-do-Ceara-bate-recorde-e-supera-1-milhao-de-visitantes-em-2025.jpeg','Rodoviária de Fortaleza (Terminal João Thomé)':'https://www.opovo.com.br/_midias/jpg/2020/07/10/750x500/1_thais_mesquita_onibus_e_topique_intermunicipais__5_-13009019.jpg'};
 const ALL=[...new Set([...PEOPLE,...COST.flat().flatMap(c=>c.who)])];
+const BP=[...new Set(COST.flat().filter(c=>c.tr).flatMap(c=>c.who))];
 const D=[...Array(8)].map((_,i)=>new Date(2027,0,25+i));
 const M={carro:'🚗',moto:'🏍️',onibus:'🚌',pe:'🚶'},SP={carro:35,moto:35,onibus:20,pe:5};
 const AV='<svg class="av" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2a322e"/><circle cx="12" cy="9.5" r="4" fill="#8e9993"/><path d="M4.5 20c1.2-4 4.2-5.5 7.5-5.5s6.3 1.5 7.5 5.5a12 12 0 0 1-15 0z" fill="#8e9993"/></svg>';
 const ico=d=>`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block">${d}</svg>`;
-const IC=ico('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),CK=ico('<polyline points="20 6 9 17 4 12"/>');
+const IC=ico('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),CK=ico('<polyline points="20 6 9 17 4 12"/>'),PE=ico('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>');
 const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-let view='prog',who=null,S={},ip=null;const open=new Set([0,1,2,3,4,5,6,7]),shut=new Set();
+let view='prog',who=null,S={},ip=null,ed=null;const open=new Set([0,1,2,3,4,5,6,7]),shut=new Set();
 try{S=JSON.parse(localStorage.getItem('janeiro2027-custos')||'{}')}catch(_){}
 const save=()=>{try{localStorage.setItem('janeiro2027-custos',JSON.stringify(S))}catch(_){}};
 const $=s=>document.querySelector(s);
@@ -294,10 +341,18 @@ if(b.m==='onibus'&&b.bus){if(b.bus.l)p.push(e(b.bus.l));if(b.bus.h)p.push(e(b.bu
 if(a&&a.lat!=null&&b.lat!=null){const r=dist(a,b);p.push(`~${r.km} km`,`~${mins(r.min)}`)}
 return`<div class="leg">${M[b.m]} ${p.join(' · ')}${b.es?' <span class="tg">estimado</span>':''}</div>`}
 const kk=(x,c,p)=>`${x}|${c.ref||''}|${c.n}|${p}`;
-function rows(x,j,c){return c.who.filter(p=>!who||p===who).map(p=>{const s=S[kk(x,c,p)]||{},o=c.opts?(s.o||c.def):null;return{p,o,amt:c.amts?c.amts[p]:c.opts?c.opts[o]:c.split?c.v/c.who.length:c.v,ok:s.ok!==undefined?s.ok:!!(c.pg&&c.pg.includes(p)),k:kk(x,c,p)}})}
+const md=(x,c)=>(S[kk(x,c,'md')]||{}).o||'bus';
+const cv=(x,c)=>{const s=S[kk(x,c,'vl')]||{};return s.v!==undefined?s.v:c.tr.car};
+function rows(x,j,c){const m=c.tr?md(x,c):null;return c.who.filter(p=>!who||p===who).map(p=>{const k=kk(x,c,p)+(m?'|'+m:''),s=S[k]||{},o=c.opts?(s.o||c.def):null;return{p,o,m,amt:m?(m==='bus'?c.tr.bus:cv(x,c)/c.who.length):c.amts?c.amts[p]:c.opts?c.opts[o]:c.split?c.v/c.who.length:c.v,ok:s.ok!==undefined?s.ok:!!(c.pg&&c.pg.includes(p)),k}})}
 function tally(list){let t=0,pg=0;list.forEach(r=>{t+=r.amt;if(r.ok)pg+=r.amt});return{t,pg,rs:t-pg}}
 function allRows(x){return COST[x].flatMap((c,j)=>rows(x,j,c))}
-function cr(x,j,c){const r=rows(x,j,c);return r.length?`<div class="cb">${e(c.n)}${c.est?' <span class="tg">estimado</span>':''}${c.split?' <span class="tg">dividido</span>':''}</div>`+r.map(q=>`<div class="pr ${q.ok?'pg':''}">${AV}<span class="nm">${e(q.p)}${c.nt&&c.nt[q.p]?` <small>${e(c.nt[q.p])}</small>`:''}</span>${c.opts?`<select data-k="${e(q.k)}">${Object.keys(c.opts).map(o=>`<option value="${o}" ${o===q.o?'selected':''}>${cap(o)} · ${fmt(c.opts[o])}</option>`).join('')}</select>`:''}<span class="vl">${fmt(q.amt)}</span><label><input type="checkbox" data-c="${e(q.k)}" ${q.ok?'checked':''}>Pago</label></div>`).join(''):''}
+function busT(wb){let t=0,pg=0,sv=0;D.forEach((_,x)=>COST[x].forEach(c=>{if(!c.tr||md(x,c)!=='bus')return;c.who.filter(p=>!wb||p===wb).forEach(p=>{t+=c.tr.bus;if((S[kk(x,c,p)+'|bus']||{}).ok)pg+=c.tr.bus;sv+=cv(x,c)/c.who.length-c.tr.bus})}));return{t,pg,rs:t-pg,sv}}
+const nt=(c,q)=>q.m?(q.m==='bus'?'1 passagem':'½ do carro'):c.nt&&c.nt[q.p];
+function trh(x,c){const m=md(x,c),k=kk(x,c,'vl'),v=cv(x,c);
+return`<select data-k="${e(kk(x,c,'md'))}"><option value="bus" ${m==='bus'?'selected':''}>Ônibus · ${fmt(c.tr.bus)}</option><option value="car" ${m==='car'?'selected':''}>Carro de aplicativo · ${fmt(v)}</option></select>`+(m==='car'?(ed===k?`<input type="number" step="0.01" min="0" inputmode="decimal" data-ev="${e(k)}" value="${v}"><button class="cp" data-ok="1" title="Salvar" aria-label="Salvar">${CK}</button>`:`<span>${fmt(v)}/carro</span><button class="cp" data-ed="${e(k)}" title="Editar valor estimado" aria-label="Editar valor estimado">${PE}</button>`):'')+`<button class="lk" data-go="onibus" data-day="${x}">↗ Ônibus</button>`}
+const bt=(x,n)=>{const c=COST[x].find(c=>c.tr&&n.startsWith(c.ref+' - '));return c?`${md(x,c)==='car'?'<span class="tg">carro de aplicativo</span>':''}<button class="lk" data-go="custo" data-day="${x}">↗ Custos</button>`:''};
+function commit(i){const k=i.dataset.ev,v=parseFloat(String(i.value).replace(',','.')),s=S[k]=S[k]||{};if(i.value.trim()==='')delete s.v;else if(isFinite(v)&&v>=0)s.v=v;save();ed=null;render()}
+function cr(x,j,c){const r=rows(x,j,c);return r.length?`<div class="cb${c.tr?' tr':''}">${e(c.n)}${c.est||r[0].m==='car'?' <span class="tg">estimado</span>':''}${c.split||r[0].m==='car'?' <span class="tg">dividido</span>':''}${c.tr?trh(x,c):''}</div>`+r.map(q=>`<div class="pr ${q.ok?'pg':''}">${AV}<span class="nm">${e(q.p)}${nt(c,q)?` <small>${e(nt(c,q))}</small>`:''}</span>${c.opts?`<select data-k="${e(q.k)}">${Object.keys(c.opts).map(o=>`<option value="${o}" ${o===q.o?'selected':''}>${cap(o)} · ${fmt(c.opts[o])}</option>`).join('')}</select>`:''}<span class="vl">${fmt(q.amt)}</span><label><input type="checkbox" data-c="${e(q.k)}" ${q.ok?'checked':''}>Pago</label></div>`).join(''):''}
 function render(){
 $('#vw').querySelectorAll('button').forEach(b=>b.className=b.dataset.v===view?'on':'');
 let top='';
@@ -305,6 +360,8 @@ if(view==='prog')top=`<div class="sm"><div class="rs"><small>Início da viagem e
 if(view==='custo'){
 const T=tally(D.flatMap((_,x)=>allRows(x)));
 top=`<div class="chs">${ALL.map(p=>`<button class="ch ${who===p?'on':''}" data-w="${e(p)}">${AV}${e(p)}</button>`).join('')}</div><div class="sm"><div class="rs"><small>A pagar</small><b>${fmt(T.rs)}</b></div><div><small>Pago</small><b>${fmt(T.pg)}</b></div><div><small>Total</small><b>${fmt(T.t)}</b></div></div>`}
+if(view==='onibus'){const wb=BP.includes(who)?who:null,T=busT(wb);
+top=`<div class="chs">${BP.map(p=>`<button class="ch ${wb===p?'on':''}" data-w="${e(p)}">${AV}${e(p)}</button>`).join('')}</div><div class="sm"><div class="rs"><small>A pagar</small><b>${fmt(T.rs)}</b></div><div><small>Pago</small><b>${fmt(T.pg)}</b></div><div><small>Total</small><b>${fmt(T.t)}</b></div><div><small>Total economizado</small><b>${fmt(T.sv)}</b></div></div>`}
 $('#top').innerHTML=top;
 $('#gr').innerHTML=D.map((d,x)=>{
 let head,body='';
@@ -315,7 +372,11 @@ else if(view==='rota'){
 const its=PLAN[x].map((i,j)=>({i,j})).filter(o=>o.i.stops);
 head=its.length?its.length+(its.length>1?' trajetos':' trajeto'):'vazio';
 body=its.length?its.map(({i,j})=>{const st=i.stops,k=x+'.'+j;
-return`<div class="gp"><div class="gt"><span>${e(i.n)}</span><button class="lk" data-go="prog" data-day="${x}">↗ Programação</button>${COST[x].some(c=>c.ref===i.n)?`<button class="lk" data-go="custo" data-day="${x}">↗ Custos</button>`:''}<a class="lk" href="${e(gu(st))}" target="_blank" rel="noopener">↗ Google Maps</a><button class="cp" data-sh="${k}" title="Copiar link" aria-label="Copiar link">${IC}</button></div><div class="sub ${shut.has(k)?'':'op'}"><button class="sh" data-s="${k}"><span>${e(st[0].n)} → ${e(st[st.length-1].n)}</span><i>›</i></button><div class="sb">${st.map((s,n)=>leg(st[n-1],s)+`<div class="it"><div class="row">${s.t?`<span class="t">${e(s.t)}</span>`:''}<span class="n">${e(s.n)}</span></div></div>`).join('')}<iframe class="mp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${e(i.n)}" src="${e(mu(st))}"></iframe></div></div></div>`}).join(''):'<div class="emp">Nada planejado ainda.</div>'}
+return`<div class="gp"><div class="gt"><span>${e(i.n)}</span><button class="lk" data-go="prog" data-day="${x}">↗ Programação</button>${COST[x].some(c=>c.ref===i.n)?`<button class="lk" data-go="custo" data-day="${x}">↗ Custos</button>`:''}<a class="lk" href="${e(gu(st))}" target="_blank" rel="noopener">↗ Google Maps</a><button class="cp" data-sh="${k}" title="Copiar link" aria-label="Copiar link">${IC}</button></div><div class="sub ${shut.has(k)?'':'op'}"><button class="sh" data-s="${k}"><span>${e(st[0].n)} → ${e(st[st.length-1].n)}</span><i>›</i></button><div class="sb">${rt(st)}<iframe class="mp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${e(i.n)}" src="${e(mu(st))}"></iframe></div></div></div>`}).join(''):'<div class="emp">Nada planejado ainda.</div>'}
+else if(view==='onibus'){
+const B=BUS[x]||[];head=B.length?B.length+' ônibus':'vazio';
+body=B.length?B.map((i,j)=>{const st=i.stops,k='b'+x+'.'+j;
+return`<div class="gp"><div class="gt"><span>${e(i.n)}</span>${bt(x,i.n)}<a class="lk" href="${e(i.map||gu(ep(st),'onibus'))}" target="_blank" rel="noopener">↗ Google Maps</a><button class="cp" data-sh="${k}" title="Copiar link" aria-label="Copiar link">${IC}</button></div><div class="sub ${shut.has(k)?'':'op'}"><button class="sh" data-s="${k}"><span>${e(st[0].n)} → ${e(st[st.length-1].n)}</span><i>›</i></button><div class="sb">${rt(st)}<iframe class="mp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${e(i.n)}" src="${e(i.map||mu(ep(st),'onibus'))}"></iframe></div></div></div>`}).join(''):'<div class="emp">Nenhum ônibus neste dia.</div>'}
 else if(view==='locais'){
 const L=places(x);head=L.length?L.length+(L.length>1?' locais':' local'):'vazio';
 body=L.length?`<div class="lg">${L.map(o=>tile(o,x)).join('')}</div>`:'<div class="emp">Nenhum local neste dia.</div>'}
@@ -326,23 +387,27 @@ const k='c'+x+'.'+(n||''),T=tally(l.flatMap(o=>rows(x,o.j,o.c))),q=l.filter(o=>r
 return`<div class="gp"><div class="gt"><span>${e(n||'Outros')}</span>${n?`<button class="lk" data-go="prog" data-day="${x}">↗ Programação</button>`:''}${it&&it.stops?`<button class="lk" data-go="rota" data-day="${x}">↗ Itinerário</button>`:''}</div><div class="sub ${shut.has(k)?'':'op'}"><button class="sh" data-s="${k}"><span>${q} ${q>1?'custos':'custo'}</span><em>${fmt(T.rs)}</em><i>›</i></button><div class="sb">${h}</div></div></div>`}).join(''):'<div class="emp">Nenhum custo neste dia.</div>'}
 return`<article class="card ${open.has(x)?'op':''}" id="d${x}"><button class="hd" data-x="${x}"><b>${d.getDate()}</b><span>${d.toLocaleDateString('pt-BR',{weekday:'long'})}</span><small>${head}</small><i>›</i></button><div class="bd">${body}</div></article>`}).join('');}
 const pl=p=>p.q||p.lat+','+p.lng,enc=encodeURIComponent;
-function gu(st){const a=st[0],z=st[st.length-1],m={onibus:'transit',pe:'walking',carro:'driving',moto:'driving'}[z.m]||'driving';
+function gu(st,md){const a=st[0],z=st[st.length-1],m={onibus:'transit',pe:'walking',carro:'driving',moto:'driving'}[md||z.m]||'driving';
 return'https://www.google.com/maps/'+(st.length>1?`dir/?api=1&origin=${enc(pl(a))}&destination=${enc(pl(z))}&travelmode=${m}${st.length>2?'&waypoints='+enc(st.slice(1,-1).map(pl).join('|')):''}`:`search/?api=1&query=${enc(pl(a))}`)}
-function mu(st){const m={onibus:'r',pe:'w'}[st[st.length-1].m]||'d';return'https://maps.google.com/maps?output=embed&dirflg='+m+'&saddr='+enc(pl(st[0]))+'&daddr='+st.slice(1).map(a=>enc(pl(a))).join('+to:')}
+function mu(st,md){const m={onibus:'r',pe:'w'}[md||st[st.length-1].m]||'d';return'https://maps.google.com/maps?output=embed&dirflg='+m+'&saddr='+enc(pl(st[0]))+'&daddr='+st.slice(1).map(a=>enc(pl(a))).join('+to:')}
 const WK={};
 const nz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function same(t,n){const a=nz(t),b=nz(n);if(a.includes(b)||b.includes(a))return true;const w=b.split(/[^a-z0-9]+/).filter(x=>x.length>3);return w.length>0&&w.filter(x=>a.includes(x)).length/w.length>=.67}
 function wk(n){if(n in WK)return;WK[n]=null;try{fetch('https://pt.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=600&gsrsearch='+enc(n)).then(r=>r.json()).then(d=>{const p=Object.values((d.query||{}).pages||{})[0];if(p&&p.thumbnail&&same(p.title,n)){WK[n]=p.thumbnail.source;if(view==='locais')render()}}).catch(()=>{})}catch(_){}}
 function places(x){const m={};PLAN[x].forEach(i=>(i.stops||[]).forEach(s=>{if(s.lc&&!m[s.n])m[s.n]={n:s.n,q:s.q,c:/Crateús/.test(s.q)?'Crateús':'Fortaleza'}}));const L=Object.values(m);L.forEach(o=>{if(!FOTOS[o.n])wk(o.n)});return L}
 function tile(o,x){const f=FOTOS[o.n]||WK[o.n];return`<div class="pt">${f?`<img src="${e(f)}" alt="📍" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=nf>📍</div>'">`:'<div class="nf">📍</div>'}<div class="pi"><b>${e(o.n)}</b><small>${e(o.c)} · ${e(o.q)}</small><div class="ac"><button class="lk" data-go="prog" data-day="${x}">↗ Programação</button><a class="lk" href="${e(gu([o]))}" target="_blank" rel="noopener">↗ Google Maps</a></div></div></div>`}
-function share(b){const[x,j]=b.dataset.sh.split('.').map(Number),url=gu(PLAN[x][j].stops);
+const rt=st=>st.map((s,n)=>leg(st[n-1],s)+`<div class="it"><div class="row">${s.t?`<span class="t">${e(s.t)}</span>`:''}<span class="n">${e(s.n)}</span></div></div>`).join('');
+const ep=st=>[st[0],st[st.length-1]];
+function share(b){const k=b.dataset.sh,[x,j]=k.replace('b','').split('.').map(Number),url=k[0]==='b'?BUS[x][j].map||gu(ep(BUS[x][j].stops),'onibus'):gu(PLAN[x][j].stops);
 (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.innerHTML=CK;setTimeout(()=>b.innerHTML=IC,1500)}).catch(()=>prompt('Copie:',url))}
 document.addEventListener('click',ev=>{
-const t=ev.target.closest('[data-v],[data-x],[data-w],[data-go],[data-s],[data-sh],[data-i]');if(!t)return;
+const t=ev.target.closest('[data-v],[data-x],[data-w],[data-go],[data-s],[data-sh],[data-i],[data-ed],[data-ok]');if(!t)return;
 if(t.dataset.go){const x=+t.dataset.day;view=t.dataset.go;open.add(x);render();$('#d'+x).scrollIntoView({behavior:'smooth',block:'start'})}
 else if(t.dataset.sh)share(t)
+else if(t.dataset.ed){ed=t.dataset.ed;render();const i=$('input[data-ev]');if(i){i.focus();i.select()}}
+else if(t.dataset.ok)commit(t.previousElementSibling)
 else if(t.dataset.s){const k=t.dataset.s;shut.has(k)?shut.delete(k):shut.add(k);render()}
-else if(t.dataset.v){view=t.dataset.v;render()}
+else if(t.dataset.v){view=t.dataset.v;ed=null;render()}
 else if(t.dataset.w){who=who===t.dataset.w?null:t.dataset.w;render()}
 else if(t.dataset.x){const x=+t.dataset.x;open.has(x)?open.delete(x):open.add(x);render()}
 else if(t.dataset.i){const q=ip;ip=null;render();if(q)q.prompt()}
@@ -351,5 +416,6 @@ document.addEventListener('change',ev=>{
 const t=ev.target;
 if(t.dataset.k){(S[t.dataset.k]=S[t.dataset.k]||{}).o=t.value;save();render()}
 else if(t.dataset.c){(S[t.dataset.c]=S[t.dataset.c]||{}).ok=t.checked;save();render()}});
+document.addEventListener('keydown',ev=>{const t=ev.target;if(t.dataset&&t.dataset.ev!==undefined){if(ev.key==='Enter')commit(t);else if(ev.key==='Escape'){ed=null;render()}}});
 render();
 </script></body></html>
